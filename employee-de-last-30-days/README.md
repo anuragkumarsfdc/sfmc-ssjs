@@ -1,10 +1,10 @@
 # Find employees hired in the last 30 days
 
-This example uses Salesforce Marketing Cloud Server-Side JavaScript (SSJS) on a CloudPage to find employee records in `Employee_DE` whose `HireDate` falls within the last 30 calendar days. The cutoff date and today are inclusive, and future hire dates are excluded. The page shows a small result table with employee ID, name, department, and hire date.
+This example uses Salesforce Marketing Cloud Server-Side JavaScript (SSJS) on a CloudPage to find employee records in `Employee_DE` whose `HireDate` falls within the last 30 calendar days. The cutoff date and today are inclusive, and future hire dates are excluded. The page shows a small result table with employee ID, name, department, hire date, work location, and status.
 
 ## Prerequisites
 
-Create `Employee_DE` as a Standard Data Extension in the same Business Unit where the CloudPage will run. Its External Key must be `Employee_DE` unless you change the argument to `DataExtension.Init()` in the script. It must include the `EmpId`, `EmpName`, `Department`, and `HireDate` fields. See the [Employee DE schema and field sizes](../employee-de-insert/README.md#fields) for the complete six-field setup. `HireDate` must be a Date field.
+Create `Employee_DE` as a Standard Data Extension in the same Business Unit where the CloudPage will run. Its External Key must be `Employee_DE` unless you change the argument to `DataExtension.Init()` in the script. It must include `EmpId`, `EmpName`, `Department`, `HireDate`, `Location`, and `Status` fields. See the [Employee DE schema and field sizes](../employee-de-insert/README.md#fields) for the complete eight-field setup. `HireDate` must be a Date field.
 
 The DE needs employee rows with populated `HireDate` values to return matches. The selected date window is based on the Marketing Cloud SSJS runtime's current date; it compares calendar dates, not exact times of day.
 
@@ -23,7 +23,7 @@ The DE needs employee rows with populated `HireDate` values to return matches. T
 3. Initializes the Data Extension using its External Key.
 4. Calls `Rows.Retrieve()` with a `greaterThanOrEqual` filter on `HireDate`, so the platform returns records at or after the cutoff rather than retrieving the whole DE.
 5. Checks the returned rows against both the cutoff and today's date. This excludes future-dated hires and makes the window explicit.
-6. Escapes values before writing them into HTML, then displays only `EmpId`, `EmpName`, `Department`, and `HireDate`.
+6. Escapes values before writing them into HTML, then displays `EmpId`, `EmpName`, `Department`, `HireDate`, `Location`, and `Status`.
 7. Uses `try/catch` to show a generic message if setup or retrieval fails, without exposing raw exception details to the page visitor.
 
 The date-only window is inclusive: `today - 30 days` through today. Because both endpoints are included, this can cover 31 distinct calendar dates when counting both endpoint dates. If your business definition is an exact rolling 30 x 24-hour period or uses a specific business timezone, adjust the boundary logic to match that requirement.

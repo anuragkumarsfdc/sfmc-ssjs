@@ -11,7 +11,7 @@ Create a Standard Data Extension in the same Marketing Cloud Business Unit as th
 - **Sendable:** No for this learning example
 - **Primary key:** `EmpId` (Text, 20 characters)
 
-The example writes all six fields below. Field names and types must match your Data Extension exactly. See the [Employee DE schema and detailed field sizes](../employee-de-insert/README.md#fields) for additional setup notes.
+The example writes all eight fields below. Field names and types must match your Data Extension exactly. See the [Employee DE schema and detailed field sizes](../employee-de-insert/README.md#fields) for additional setup notes.
 
 | Field | Type | Example |
 | --- | --- | --- |
@@ -21,6 +21,8 @@ The example writes all six fields below. Field names and types must match your D
 | `Department` | Text (50) | `Marketing` |
 | `JobTitle` | Text (100) | `Marketing Specialist` |
 | `HireDate` | Date | `2025-01-15` |
+| `Location` | Text (100) | `Seattle, WA` |
+| `Status` | Text (20), required; `Active` or `Inactive` | `Active` |
 
 ## Run the example
 
@@ -40,7 +42,7 @@ The example writes all six fields below. Field names and types must match your D
 4. The columns to insert/update, excluding the match key.
 5. The corresponding values for those columns.
 
-If the `EmpId` exists, the provided non-key fields are updated. If it does not exist, Marketing Cloud inserts a row using the key and supplied fields. In this example, all non-key employee fields are written on each run, so a later run can replace their previous values. The code checks the returned affected-row count and catches thrown errors with a generic page message.
+If the `EmpId` exists, the provided non-key fields are updated. If it does not exist, Marketing Cloud inserts a row using the key and supplied fields. In this example, all non-key employee fields, including `Location` and `Status`, are written on each run, so a later run can replace their previous values. The code checks the returned affected-row count and catches thrown errors with a generic page message.
 
 ## Important notes
 

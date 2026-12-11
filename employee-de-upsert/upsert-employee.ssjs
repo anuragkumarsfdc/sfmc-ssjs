@@ -9,7 +9,9 @@ try {
         EmailAddress: "alex.morgan@example.com",
         Department: "Marketing",
         JobTitle: "Marketing Specialist",
-        HireDate: "2025-01-15"
+        HireDate: "2025-01-15",
+        Location: "Seattle, WA",
+        Status: "Active"
     };
 
     if (!employee.EmpId || employee.EmpId.length > 20) {
@@ -24,8 +26,8 @@ try {
         employeeDEName,
         ["EmpId"],
         [employee.EmpId],
-        ["EmpName", "EmailAddress", "Department", "JobTitle", "HireDate"],
-        [employee.EmpName, employee.EmailAddress, employee.Department, employee.JobTitle, employee.HireDate]
+        ["EmpName", "EmailAddress", "Department", "JobTitle", "HireDate", "Location", "Status"],
+        [employee.EmpName, employee.EmailAddress, employee.Department, employee.JobTitle, employee.HireDate, employee.Location, employee.Status]
     );
 
     if (Number(rowsAffected) !== 1) {

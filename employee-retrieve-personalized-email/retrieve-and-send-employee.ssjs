@@ -22,7 +22,9 @@ try {
                 EmpId: employee.EmpId,
                 EmpName: employee.EmpName,
                 Department: employee.Department,
-                HireDate: employee.HireDate
+                HireDate: employee.HireDate,
+                Location: employee.Location,
+                Status: employee.Status
             };
 
             var sendStatus = triggeredSend.Send(

@@ -15,7 +15,9 @@ try {
                 EmailAddress: "alex.morgan@example.com",
                 Department: "Customer Marketing",
                 JobTitle: "Senior Marketing Specialist",
-                HireDate: "2025-01-15"
+                HireDate: "2025-01-15",
+                Location: "Seattle, WA",
+                Status: "Active"
             },
             { EmpId: employeeId }
         );

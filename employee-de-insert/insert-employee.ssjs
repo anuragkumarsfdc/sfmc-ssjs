@@ -9,7 +9,9 @@ var employee = {
     EmailAddress: "alex.morgan@example.com",
     Department: "Marketing",
     JobTitle: "Marketing Specialist",
-    HireDate: "2025-01-15"
+    HireDate: "2025-01-15",
+    Location: "Seattle, WA",
+    Status: "Active"
 };
 
 employeeDE.Rows.Add(employee);

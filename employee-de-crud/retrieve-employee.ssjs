@@ -11,7 +11,7 @@ try {
     } else {
         var employee = employees[0];
 
-        // The returned object contains fields such as employee.EmpName and employee.Department.
+        // The returned object also includes employee.Location and employee.Status alongside the other DE fields.
         Platform.Response.Write("Employee record retrieved successfully.");
     }
 } catch (e) {

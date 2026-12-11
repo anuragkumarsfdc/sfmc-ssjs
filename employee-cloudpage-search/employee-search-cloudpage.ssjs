@@ -52,6 +52,8 @@ try {
                     '<div class="detail"><dt>Department</dt><dd>' + displayValue(employee.Department) + '</dd></div>' +
                     '<div class="detail"><dt>Job title</dt><dd>' + displayValue(employee.JobTitle) + '</dd></div>' +
                     '<div class="detail"><dt>Hire date</dt><dd>' + displayValue(employee.HireDate) + '</dd></div>' +
+                    '<div class="detail"><dt>Location</dt><dd>' + displayValue(employee.Location) + '</dd></div>' +
+                    '<div class="detail"><dt>Employment status</dt><dd>' + displayValue(employee.Status) + '</dd></div>' +
                     '</dl></section>';
             }
         }

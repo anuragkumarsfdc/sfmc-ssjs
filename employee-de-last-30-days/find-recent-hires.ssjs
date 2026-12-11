@@ -67,7 +67,9 @@ try {
                     EmpId: employees[i].EmpId,
                     EmpName: employees[i].EmpName,
                     Department: employees[i].Department,
-                    HireDate: hireDate
+                    HireDate: hireDate,
+                    Location: employees[i].Location,
+                    Status: employees[i].Status
                 });
             }
         }
@@ -81,7 +83,7 @@ try {
         output += "<p>No employee records were found in this date range.</p>";
     } else {
         output += "<table border=\"1\"><thead><tr>";
-        output += "<th>Employee ID</th><th>Name</th><th>Department</th><th>Hire date</th>";
+        output += "<th>Employee ID</th><th>Name</th><th>Department</th><th>Hire date</th><th>Location</th><th>Status</th>";
         output += "</tr></thead><tbody>";
 
         for (var rowIndex = 0; rowIndex < recentHires.length; rowIndex++) {
@@ -91,6 +93,8 @@ try {
             output += "<td>" + htmlEncode(employee.EmpName) + "</td>";
             output += "<td>" + htmlEncode(employee.Department) + "</td>";
             output += "<td>" + htmlEncode(employee.HireDate) + "</td>";
+            output += "<td>" + htmlEncode(employee.Location) + "</td>";
+            output += "<td>" + htmlEncode(employee.Status) + "</td>";
             output += "</tr>";
         }
 

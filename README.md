@@ -2,6 +2,8 @@
 
 Salesforce Marketing Cloud SSJS examples.
 
+All Employee DE examples use the same schema: `EmpId`, `EmpName`, `EmailAddress`, `Department`, `JobTitle`, `HireDate`, `Location`, and `Status`. `EmpId` is the primary key; `Status` is required and uses `Active` or `Inactive`. See the [complete field definitions and sizes](employee-de-insert/README.md#fields).
+
 ## Projects
 
 - [Insert data into an Employee Data Extension](employee-de-insert/README.md)

@@ -7,7 +7,7 @@ This project provides a complete, self-contained Marketing Cloud CloudPage using
 - A Standard Data Extension in the same Marketing Cloud Business Unit as the CloudPage.
 - Data Extension External Key: `Employee_DE` (or change `DataExtension.Init()` in the script).
 - A Text `EmpId` field, up to 20 characters, configured as the primary key.
-- The fields used for display: `EmpName`, `EmailAddress`, `Department`, `JobTitle`, and `HireDate`. See the [complete Employee DE schema and field sizes](../employee-de-insert/README.md#fields).
+- The fields used for display: `EmpName`, `EmailAddress`, `Department`, `JobTitle`, `HireDate`, `Location`, and `Status`. See the [complete Employee DE schema and field sizes](../employee-de-insert/README.md#fields).
 
 The page reads one row using the exact primary-key value. It does not retrieve the full Data Extension and does not change any records.
 

@@ -15,7 +15,7 @@ In Marketing Cloud Engagement, open **Contact Builder > Data Extensions**, choos
 
 ### Fields
 
-Create these six fields exactly as named below. SSJS object property names must match the DE field names, including spelling and capitalization.
+Create these eight fields exactly as named below. SSJS object property names must match the DE field names, including spelling and capitalization.
 
 | Field | Data type | Size / format | Primary key | Required | Purpose |
 | --- | --- | --- | :---: | :---: | --- |
@@ -25,8 +25,14 @@ Create these six fields exactly as named below. SSJS object property names must 
 | `Department` | Text | 50 characters | No | No | Department or team name. |
 | `JobTitle` | Text | 100 characters | No | No | Employee's job title. |
 | `HireDate` | Date | Date value, no text length | No | No | Employee's hire date. Provide a value compatible with the DE Date field. |
+| `Location` | Text | 100 characters | No | No | Employee's work location, such as city and state. |
+| `Status` | Text | 20 characters | No | Yes | Employment status. Use `Active` or `Inactive`; this is a Text field, so validate allowed values in any input workflow. |
 
-**Required** means the field must have a value when inserting a row. A primary-key field must be unique and cannot be empty. For the sample row, `EmpId` and `EmpName` are populated; the other fields are optional in this schema. If the Marketing Cloud UI presents different constraints for the selected field type, follow the UI and keep the code's values compatible with the resulting schema.
+**Required** means the field must have a value when inserting a row. A primary-key field must be unique and cannot be empty. For the sample row, `EmpId`, `EmpName`, and `Status` are populated; `EmailAddress`, `Department`, `JobTitle`, `HireDate`, and `Location` are optional in this schema. If the Marketing Cloud UI presents different constraints for the selected field type, follow the UI and keep the code's values compatible with the resulting schema.
+
+### Add the fields to an existing Employee_DE
+
+If `Employee_DE` already exists with the original six-field schema, do not recreate it. Add `Location` as Text (100 characters), optional. Add `Status` as Text (20 characters); for an existing populated DE, add it as optional first, backfill every row with `Active` or `Inactive`, and make it required only after the rows are populated if your account allows changing the constraint. For a new DE, create `Status` as required from the start. All examples that write rows now provide a valid status.
 
 ## 2. Add the SSJS to a CloudPage
 
@@ -36,7 +42,7 @@ Before testing, make sure that:
 
 - The DE exists in the same Business Unit where the CloudPage runs.
 - The DE External Key is `Employee_DE`, or the value in `DataExtension.Init()` has been changed to your key.
-- All six field names and field types match the table above.
+- All eight field names and field types match the table above. Since `Status` is required, provide `Active` or `Inactive` on every inserted row.
 - `EmpId` is changed to a unique value for each insert. Running this example again with the same primary key will not create a second row and may raise an error.
 
 ## 3. SSJS code walkthrough
@@ -46,12 +52,12 @@ The complete code is in [`insert-employee.ssjs`](insert-employee.ssjs). Its stat
 1. `<script runat="server">` marks the block as server-side JavaScript for Marketing Cloud.
 2. `Platform.Load("Core", "1.1.1");` loads the Marketing Cloud SSJS Core library used by the Data Extension functions.
 3. `DataExtension.Init("Employee_DE")` initializes access to the Data Extension by its External Key and returns an object used for row operations.
-4. The `employee` object holds one row to insert. Each property (`EmpId`, `EmpName`, `EmailAddress`, `Department`, `JobTitle`, `HireDate`) maps to a field in the DE. Update these sample values as needed, and keep each value within the field's type and size constraints.
+4. The `employee` object holds one row to insert. Each property (`EmpId`, `EmpName`, `EmailAddress`, `Department`, `JobTitle`, `HireDate`, `Location`, `Status`) maps to a field in the DE. Update these sample values as needed, and keep each value within the field's type and size constraints.
 5. `employeeDE.Rows.Add(employee);` adds the object as a new row. The primary key must not already exist. This is an insert, not an update or upsert.
 6. `Platform.Response.Write(...)` writes a confirmation to the CloudPage after the call completes without throwing an error.
 7. `</script>` closes the server-side block.
 
-The sample values are `EMP-1001`, `Alex Morgan`, `alex.morgan@example.com`, `Marketing`, `Marketing Specialist`, and `2025-01-15`. Replace them with authorized test data before use. `example.com` is a reserved example domain, not a real employee address.
+The sample values are `EMP-1001`, `Alex Morgan`, `alex.morgan@example.com`, `Marketing`, `Marketing Specialist`, `2025-01-15`, `Seattle, WA`, and `Active`. Replace them with authorized test data before use. `example.com` is a reserved example domain, not a real employee address.
 
 ## 4. Publish and verify
 
