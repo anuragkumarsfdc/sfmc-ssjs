@@ -1,6 +1,6 @@
-# Retrieve, update, and delete Employee Data Extension records
+# Insert, retrieve, update, and delete Employee Data Extension records
 
-This project demonstrates how to retrieve, update, and delete records in the `Employee_DE` Data Extension using Salesforce Marketing Cloud Server-Side JavaScript (SSJS) on a CloudPage. Each example includes `try/catch` error handling and uses the `EmpId` primary key to target one employee.
+This project demonstrates how to insert, retrieve, update, and delete records in the `Employee_DE` Data Extension using Salesforce Marketing Cloud Server-Side JavaScript (SSJS) on a CloudPage. The insert example uses `Rows.Add`; the retrieve, update, and delete examples use the `EmpId` primary key to target one employee. Examples that write rows populate the required `Status` field with `Active` or `Inactive`.
 
 ## Prerequisites
 
@@ -10,9 +10,13 @@ Create the `Employee_DE` Standard Data Extension in the same Marketing Cloud Bus
 
 1. In Marketing Cloud, create or open a CloudPage.
 2. Copy one of the `.ssjs` examples below into an HTML content block or the page HTML, retaining the `<script runat="server">` tags.
-3. Set the example `EmpId` to an employee record that exists in `Employee_DE`. For the update example, edit the new values in the script, including `Location` and `Status`.
+3. For insert, choose a new unique `EmpId`; for retrieve, update, or delete, set the `EmpId` to an existing employee record. For update, edit the new values in the script, including `Location` and `Status`.
 4. Publish the page and open its URL once. Review the result on the page and verify the row in **Contact Builder > Data Extensions > Employee_DE > Records**.
 5. For delete, verify that the example `EmpId` is the intended test record before publishing or opening the page; deletion removes that row.
+
+### Insert a record
+
+[`insert-employee.ssjs`](insert-employee.ssjs) inserts one employee row using `Rows.Add`. Set a new, unique `EmpId`, and provide the required `EmpName` and `Status` values. See the [Employee DE schema and field sizes](../employee-de-insert/README.md#fields).
 
 ### Retrieve a record
 

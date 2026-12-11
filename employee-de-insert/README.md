@@ -36,7 +36,7 @@ If `Employee_DE` already exists with the original six-field schema, do not recre
 
 ## 2. Add the SSJS to a CloudPage
 
-Create or edit a CloudPage and paste the contents of [`insert-employee.ssjs`](insert-employee.ssjs) into an **HTML** content block (or the page's HTML) exactly as shown, including the `<script runat="server">` tags. This is server-side JavaScript, executed by Marketing Cloud when the page is requested; it is not browser-side JavaScript.
+Create or edit a CloudPage and paste the contents of [`insert-employee.ssjs`](../employee-de-crud/insert-employee.ssjs) into an **HTML** content block (or the page's HTML) exactly as shown, including the `<script runat="server">` tags. This is server-side JavaScript, executed by Marketing Cloud when the page is requested; it is not browser-side JavaScript.
 
 Before testing, make sure that:
 
@@ -47,7 +47,7 @@ Before testing, make sure that:
 
 ## 3. SSJS code walkthrough
 
-The complete code is in [`insert-employee.ssjs`](insert-employee.ssjs). Its statements work as follows:
+The complete code is in [`insert-employee.ssjs`](../employee-de-crud/insert-employee.ssjs). Its statements work as follows:
 
 1. `<script runat="server">` marks the block as server-side JavaScript for Marketing Cloud.
 2. `Platform.Load("Core", "1.1.1");` loads the Marketing Cloud SSJS Core library used by the Data Extension functions.
