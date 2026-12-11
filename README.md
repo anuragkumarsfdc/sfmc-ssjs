@@ -1,2 +1,7 @@
 # sfmc-ssjs
-Salesforce Marketing Cloud SSJS examples, starting with inserting employee records into a Data Extension.
+
+Salesforce Marketing Cloud SSJS examples.
+
+## Projects
+
+- [Insert data into an Employee Data Extension](employee-de-insert/README.md)
