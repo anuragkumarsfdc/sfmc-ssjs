@@ -10,3 +10,4 @@ Salesforce Marketing Cloud SSJS examples.
 - [Retrieve an employee and send a personalized email](employee-retrieve-personalized-email/README.md)
 - [Responsive CloudPage to search employees by EmpId](employee-cloudpage-search/README.md)
 - [Upsert an employee using EmpId as the primary key](employee-de-upsert/README.md)
+- [Call an external employee API and store its response in a Data Extension](employee-api-to-de/README.md)
