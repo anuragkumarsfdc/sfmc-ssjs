@@ -7,7 +7,7 @@ This example looks up one employee in the `Employee_DE` Data Extension by `EmpId
 ## Prerequisites
 
 1. Create `Employee_DE` in the same Business Unit where the CloudPage and Triggered Send are configured. Its External Key must be `Employee_DE`, unless the code is changed.
-2. The DE must match the full Employee DE schema, including `Location` (Text, 100 characters) and required `Status` (Text, 20 characters; `Active` or `Inactive`). See the [Employee DE schema and field sizes](../employee-de-insert/README.md#fields). The lookup uses `EmpId`; the recipient address comes from `EmailAddress`.
+2. The DE must match the full Employee DE schema, including `Location` (Text, 100 characters) and required `Status` (Text, 20 characters; `Active` or `Inactive`). See the [Employee DE schema and field sizes](../employee-de-schema.md#fields). The lookup uses `EmpId`; the recipient address comes from `EmailAddress`.
 3. Create and activate a Triggered Send Definition in Marketing Cloud. Configure it to use the intended email, send classification, and an appropriate sendable audience/list or sendable Data Extension, with subscriber identity configured for your account. Copy its **External Key** into `triggeredSendExternalKey` in the script.
 4. Ensure the email supports the personalization attributes sent by the code. The example passes `EmpId`, `EmpName`, `Department`, `HireDate`, `Location`, and `Status`; use matching attribute names in the Triggered Send audience and email. In an AMPscript email, for example, use `%%EmpName%%` and `%%Department%%` where those values should appear.
 5. Confirm the recipient is eligible to receive the send and that your organization's consent, suppression, subscription, and privacy rules are satisfied.

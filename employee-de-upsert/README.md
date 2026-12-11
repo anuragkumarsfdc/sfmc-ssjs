@@ -11,7 +11,7 @@ Create a Standard Data Extension in the same Marketing Cloud Business Unit as th
 - **Sendable:** No for this learning example
 - **Primary key:** `EmpId` (Text, 20 characters)
 
-The example writes all eight fields below. Field names and types must match your Data Extension exactly. See the [Employee DE schema and detailed field sizes](../employee-de-insert/README.md#fields) for additional setup notes.
+The example writes all eight fields below. Field names and types must match your Data Extension exactly. See the [Employee DE schema and detailed field sizes](../employee-de-schema.md#fields) for additional setup notes.
 
 | Field | Type | Example |
 | --- | --- | --- |

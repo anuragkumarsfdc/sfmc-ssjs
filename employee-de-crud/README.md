@@ -4,7 +4,7 @@ This project demonstrates how to insert, retrieve, update, and delete records in
 
 ## Prerequisites
 
-Create the `Employee_DE` Standard Data Extension in the same Marketing Cloud Business Unit where you will run these examples. The External Key must be `Employee_DE` unless you update the key passed to `DataExtension.Init()` in each script. The fields must match the [Employee DE schema](../employee-de-insert/README.md#1-create-the-data-extension), with `EmpId` configured as the primary key and required `Status` populated as `Active` or `Inactive`.
+Create the `Employee_DE` Standard Data Extension in the same Marketing Cloud Business Unit where you will run these examples. The External Key must be `Employee_DE` unless you update the key passed to `DataExtension.Init()` in each script. The fields must match the [Employee DE schema](../employee-de-schema.md#1-create-the-employee-data-extension), with `EmpId` configured as the primary key and required `Status` populated as `Active` or `Inactive`.
 
 ## Run an example
 
@@ -16,7 +16,7 @@ Create the `Employee_DE` Standard Data Extension in the same Marketing Cloud Bus
 
 ### Insert a record
 
-[`insert-employee.ssjs`](insert-employee.ssjs) inserts one employee row using `Rows.Add`. Set a new, unique `EmpId`, and provide the required `EmpName` and `Status` values. See the [Employee DE schema and field sizes](../employee-de-insert/README.md#fields).
+[`insert-employee.ssjs`](insert-employee.ssjs) inserts one employee row using `Rows.Add`. Set a new, unique `EmpId`, and provide the required `EmpName` and `Status` values. See the [Employee DE schema and field sizes](../employee-de-schema.md#fields).
 
 ### Retrieve a record
 

@@ -4,7 +4,7 @@ This example uses Salesforce Marketing Cloud Server-Side JavaScript (SSJS) on a 
 
 ## Prerequisites
 
-Create `Employee_DE` as a Standard Data Extension in the same Business Unit where the CloudPage will run. Its External Key must be `Employee_DE` unless you change the argument to `DataExtension.Init()` in the script. It must include `EmpId`, `EmpName`, `Department`, `HireDate`, `Location`, and `Status` fields. See the [Employee DE schema and field sizes](../employee-de-insert/README.md#fields) for the complete eight-field setup. `HireDate` must be a Date field.
+Create `Employee_DE` as a Standard Data Extension in the same Business Unit where the CloudPage will run. Its External Key must be `Employee_DE` unless you change the argument to `DataExtension.Init()` in the script. It must include `EmpId`, `EmpName`, `Department`, `HireDate`, `Location`, and `Status` fields. See the [Employee DE schema and field sizes](../employee-de-schema.md#fields) for the complete eight-field setup. `HireDate` must be a Date field.
 
 The DE needs employee rows with populated `HireDate` values to return matches. The selected date window is based on the Marketing Cloud SSJS runtime's current date; it compares calendar dates, not exact times of day.
 

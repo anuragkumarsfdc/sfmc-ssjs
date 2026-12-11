@@ -8,7 +8,7 @@ The sample endpoint is `https://dummyjson.com/users/1`. It returns mock user dat
 
 1. Create a Data Extension named `Employee_DE` in the same Marketing Cloud Business Unit as the CloudPage. The sample also uses `Employee_DE` as the External Key for consistency with the other projects.
 2. Configure `EmpId` as the Text (20) primary key. Required fields in the shared schema are `EmpId`, `EmpName`, and `Status`; the script also writes `EmailAddress`, `Department`, `JobTitle`, and `Location`.
-3. Review the [complete Employee DE field schema and sizes](../employee-de-insert/README.md#fields). This script does not write `HireDate` because the sample API response has no hire-date value; an existing HireDate is left unchanged, and a new row has it blank.
+3. Review the [complete Employee DE field schema and sizes](../employee-de-schema.md#fields). This script does not write `HireDate` because the sample API response has no hire-date value; an existing HireDate is left unchanged, and a new row has it blank.
 4. Ensure your Marketing Cloud account can make HTTPS requests to the approved API host and that the API owner permits the request. Some environments require the destination to be allowlisted.
 
 ## Add the code to a CloudPage

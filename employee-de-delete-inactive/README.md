@@ -7,7 +7,7 @@ This CloudPage-ready SSJS example finds and deletes employee rows whose `Status`
 ## Prerequisites
 
 - `Employee_DE` must exist in the same Marketing Cloud Business Unit as the CloudPage. The sample passes the Data Extension **Name** to `Platform.Function.DeleteData()`.
-- The DE must include the shared [Employee DE schema and field sizes](../employee-de-insert/README.md#fields), especially `Status` as Text (20) with values `Active` or `Inactive`.
+- The DE must include the shared [Employee DE schema and field sizes](../employee-de-schema.md#fields), especially `Status` as Text (20) with values `Active` or `Inactive`.
 - Existing rows must have the exact `Inactive` value to match. Text values such as `inactive`, `Inactive `, or blank are not normalized by this example.
 - If adding `Status` to a populated DE, follow the backfill instructions in the schema guide before relying on it as a filter.
 

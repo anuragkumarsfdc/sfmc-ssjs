@@ -12,7 +12,7 @@ The example uses a smaller page size of 2,000. That stays below the platform's p
 
 - `Employee_DE` exists in the same Marketing Cloud Business Unit as the CloudPage.
 - Its External Key is `Employee_DE` unless you change the value in `objectType`.
-- The DE follows the shared [Employee DE schema and field sizes](../employee-de-insert/README.md#fields). The example requests all eight fields: `EmpId`, `EmpName`, `EmailAddress`, `Department`, `JobTitle`, `HireDate`, `Location`, and `Status`.
+- The DE follows the shared [Employee DE schema and field sizes](../employee-de-schema.md#fields). The example requests all eight fields: `EmpId`, `EmpName`, `EmailAddress`, `Department`, `JobTitle`, `HireDate`, `Location`, and `Status`.
 - The account and execution context allow SSJS `WSProxy` calls.
 
 ## Add and run the CloudPage
