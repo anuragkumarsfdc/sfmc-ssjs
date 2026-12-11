@@ -25,7 +25,7 @@ The example writes all six fields below. Field names and types must match your D
 ## Run the example
 
 1. Copy [`upsert-employee.ssjs`](upsert-employee.ssjs) into an HTML content block or the HTML of a CloudPage, including the `<script runat="server">` tags.
-2. Confirm `employeeDEExternalKey` matches the Data Extension's External Key.
+2. Confirm `employeeDEName` matches the Data Extension **Name**. `Platform.Function.UpsertData()` takes the DE name; the sample's name and External Key are both `Employee_DE`.
 3. Set the sample employee values to the data you intend to write. Keep `EmpId` unique to the employee; reuse that same ID on later runs to update the same row.
 4. Publish and open the CloudPage. The page reports that one row was inserted or updated if the upsert completed.
 5. Verify the row under **Contact Builder > Data Extensions > Employee_DE > Records**.
@@ -34,7 +34,7 @@ The example writes all six fields below. Field names and types must match your D
 
 `Platform.Function.UpsertData()` receives:
 
-1. The Data Extension External Key.
+1. The Data Extension **Name** (not the External Key).
 2. The match-column array `['EmpId']`.
 3. The match-value array containing the employee's `EmpId`.
 4. The columns to insert/update, excluding the match key.

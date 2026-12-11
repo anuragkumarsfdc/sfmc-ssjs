@@ -2,7 +2,7 @@
 try {
     Platform.Load("Core", "1.1.1");
 
-    var employeeDEExternalKey = "Employee_DE";
+    var employeeDEName = "Employee_DE";
     var employee = {
         EmpId: "EMP-1001",
         EmpName: "Alex Morgan",
@@ -21,7 +21,7 @@ try {
     }
 
     var rowsAffected = Platform.Function.UpsertData(
-        employeeDEExternalKey,
+        employeeDEName,
         ["EmpId"],
         [employee.EmpId],
         ["EmpName", "EmailAddress", "Department", "JobTitle", "HireDate"],
@@ -34,6 +34,6 @@ try {
 
     Platform.Response.Write("Employee upsert completed: one row was inserted or updated.");
 } catch (e) {
-    Platform.Response.Write("Unable to upsert the employee. Check the Data Extension key, fields, and values, then try again.");
+    Platform.Response.Write("Unable to upsert the employee. Check the Data Extension name, fields, and values, then try again.");
 }
 </script>

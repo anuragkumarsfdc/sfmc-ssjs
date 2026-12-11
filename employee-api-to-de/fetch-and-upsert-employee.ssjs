@@ -3,7 +3,7 @@ try {
     Platform.Load("Core", "1.1.1");
 
     var apiUrl = "https://dummyjson.com/users/1";
-    var employeeDEExternalKey = "Employee_DE";
+    var employeeDEName = "Employee_DE";
 
     var request = new Script.Util.HttpRequest(apiUrl);
     request.method = "GET";
@@ -40,7 +40,7 @@ try {
     }
 
     var rowsAffected = Platform.Function.UpsertData(
-        employeeDEExternalKey,
+        employeeDEName,
         ["EmpId"],
         [employee.EmpId],
         ["EmpName", "EmailAddress", "Department", "JobTitle"],

@@ -6,7 +6,7 @@ The sample endpoint is `https://dummyjson.com/users/1`. It returns mock user dat
 
 ## Prerequisites
 
-1. Create `Employee_DE` in the same Marketing Cloud Business Unit as the CloudPage. Its External Key must be `Employee_DE`, or update `employeeDEExternalKey` in the script.
+1. Create a Data Extension named `Employee_DE` in the same Marketing Cloud Business Unit as the CloudPage. The sample also uses `Employee_DE` as the External Key for consistency with the other projects.
 2. Configure `EmpId` as the Text (20) primary key. Required fields in the existing example schema are `EmpId` and `EmpName`; the script also writes `EmailAddress`, `Department`, and `JobTitle`.
 3. Review the [complete Employee DE field schema and sizes](../employee-de-insert/README.md#fields). This script does not write `HireDate` because the sample API response has no hire-date value; an existing HireDate is left unchanged, and a new row has it blank.
 4. Ensure your Marketing Cloud account can make HTTPS requests to the approved API host and that the API owner permits the request. Some environments require the destination to be allowlisted.
@@ -16,7 +16,7 @@ The sample endpoint is `https://dummyjson.com/users/1`. It returns mock user dat
 1. Open [`fetch-and-upsert-employee.ssjs`](fetch-and-upsert-employee.ssjs).
 2. Create or edit a CloudPage in the same Business Unit as the Data Extension.
 3. Paste the complete file into an HTML content block or the page HTML, retaining `<script runat="server">` tags.
-4. Verify the fixed API URL, DE External Key, response-to-field mapping, and field size checks before running it.
+4. Verify the fixed API URL, `employeeDEName` (the Data Extension's name), response-to-field mapping, and field size checks before running it. `Platform.Function.UpsertData()` uses the Data Extension name, not its External Key.
 5. Publish and open the CloudPage once. The sample fetches one mock user and upserts that record.
 6. Verify the row under **Contact Builder > Data Extensions > Employee_DE > Records**. The sample prefixes source IDs with `API-`, so user ID `1` maps to `EmpId` `API-1` and does not collide with the `EMP-1001` example.
 
