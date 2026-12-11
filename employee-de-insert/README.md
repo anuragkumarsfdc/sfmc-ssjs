@@ -1,36 +1,70 @@
 # Insert data into an Employee Data Extension
 
-Create an Employee Data Extension in Salesforce Marketing Cloud and insert one employee row with Server-Side JavaScript (SSJS) on a CloudPage.
+This project walks through creating an Employee Data Extension (DE) and inserting one sample employee row with Salesforce Marketing Cloud Server-Side JavaScript (SSJS) on a CloudPage.
 
-## 1. Create the Data Extension
+## 1. Create the Employee Data Extension
 
-In Marketing Cloud Engagement, open **Contact Builder > Data Extensions**, choose **Create**, and create a **Standard Data Extension** with these settings:
+In Marketing Cloud Engagement, open **Contact Builder > Data Extensions**, choose **Create**, and create a **Standard Data Extension** with the following settings:
 
-- **Name:** `Employee_DE`
-- **External Key:** `Employee_DE` (the code uses this value; keep the key exact or update the code)
-- **Sendable:** No (this example stores employee data and does not send email)
+| Setting | Value | Description |
+| --- | --- | --- |
+| Name | `Employee_DE` | Friendly name shown in Marketing Cloud. |
+| External Key | `Employee_DE` | Unique identifier used by `DataExtension.Init()` in the SSJS. If you choose another key, update the code to match. |
+| Sendable | No | This example stores employee records and does not send messages. Do not configure a send relationship unless your use case requires it. |
+| Retention | No retention policy | Keeps the sample record until it is manually deleted or a retention policy is configured. Follow your organization's employee-data retention requirements. |
 
-Create these six fields:
+### Fields
 
-| Field | Data type | Length | Primary key | Required |
-| --- | --- | ---: | :---: | :---: |
-| `EmpId` | Text | 20 | Yes | Yes |
-| `EmpName` | Text | 100 | No | Yes |
-| `EmailAddress` | EmailAddress | 254 | No | No |
-| `Department` | Text | 50 | No | No |
-| `JobTitle` | Text | 100 | No | No |
-| `HireDate` | Date | — | No | No |
+Create these six fields exactly as named below. SSJS object property names must match the DE field names, including spelling and capitalization.
 
-`EmpId` is the sole primary key, so every inserted row must have a unique value. The field names and types must match the object properties in the SSJS.
+| Field | Data type | Size / format | Primary key | Required | Purpose |
+| --- | --- | --- | :---: | :---: | --- |
+| `EmpId` | Text | 20 characters | Yes | Yes | Stable employee identifier. Must be unique for every row and is the DE's sole primary key. |
+| `EmpName` | Text | 100 characters | No | Yes | Employee's display name. |
+| `EmailAddress` | EmailAddress | Up to 254 characters; the EmailAddress type may not expose a configurable length in the DE editor | No | No | Work email address. Leave blank or provide a valid email address. |
+| `Department` | Text | 50 characters | No | No | Department or team name. |
+| `JobTitle` | Text | 100 characters | No | No | Employee's job title. |
+| `HireDate` | Date | Date value, no text length | No | No | Employee's hire date. Provide a value compatible with the DE Date field. |
+
+**Required** means the field must have a value when inserting a row. A primary-key field must be unique and cannot be empty. For the sample row, `EmpId` and `EmpName` are populated; the other fields are optional in this schema. If the Marketing Cloud UI presents different constraints for the selected field type, follow the UI and keep the code's values compatible with the resulting schema.
 
 ## 2. Add the SSJS to a CloudPage
 
-Create or edit a CloudPage and paste the contents of [`insert-employee.ssjs`](insert-employee.ssjs) into an **HTML** content block (or the page's HTML) exactly as shown, including the `<script runat="server">` tags.
+Create or edit a CloudPage and paste the contents of [`insert-employee.ssjs`](insert-employee.ssjs) into an **HTML** content block (or the page's HTML) exactly as shown, including the `<script runat="server">` tags. This is server-side JavaScript, executed by Marketing Cloud when the page is requested; it is not browser-side JavaScript.
 
-If you use a different External Key, replace `Employee_DE` in `DataExtension.Init()` with that key. Set the example fields to the employee data you want to add. In particular, change `EmpId` before each test run to avoid a primary-key collision.
+Before testing, make sure that:
 
-## 3. Publish and test
+- The DE exists in the same Business Unit where the CloudPage runs.
+- The DE External Key is `Employee_DE`, or the value in `DataExtension.Init()` has been changed to your key.
+- All six field names and field types match the table above.
+- `EmpId` is changed to a unique value for each insert. Running this example again with the same primary key will not create a second row and may raise an error.
 
-Publish the CloudPage and open its URL once. If the insert succeeds, the page displays a confirmation. The SSJS runtime raises an error if the Data Extension cannot be found, a field does not match, or the primary key already exists. Verify the inserted row under **Contact Builder > Data Extensions > Employee_DE > Records**.
+## 3. SSJS code walkthrough
 
-Run the page only in the Business Unit where the Data Extension is available. The sample contains placeholder employee details; replace them with authorized data and do not expose personal data in a publicly accessible CloudPage.
+The complete code is in [`insert-employee.ssjs`](insert-employee.ssjs). Its statements work as follows:
+
+1. `<script runat="server">` marks the block as server-side JavaScript for Marketing Cloud.
+2. `Platform.Load("Core", "1.1.1");` loads the Marketing Cloud SSJS Core library used by the Data Extension functions.
+3. `DataExtension.Init("Employee_DE")` initializes access to the Data Extension by its External Key and returns an object used for row operations.
+4. The `employee` object holds one row to insert. Each property (`EmpId`, `EmpName`, `EmailAddress`, `Department`, `JobTitle`, `HireDate`) maps to a field in the DE. Update these sample values as needed, and keep each value within the field's type and size constraints.
+5. `employeeDE.Rows.Add(employee);` adds the object as a new row. The primary key must not already exist. This is an insert, not an update or upsert.
+6. `Platform.Response.Write(...)` writes a confirmation to the CloudPage after the call completes without throwing an error.
+7. `</script>` closes the server-side block.
+
+The sample values are `EMP-1001`, `Alex Morgan`, `alex.morgan@example.com`, `Marketing`, `Marketing Specialist`, and `2025-01-15`. Replace them with authorized test data before use. `example.com` is a reserved example domain, not a real employee address.
+
+## 4. Publish and verify
+
+1. Save and publish the CloudPage.
+2. Open its published URL once to execute the insert.
+3. A successful call displays `Employee row inserted successfully.`
+4. Verify the row under **Contact Builder > Data Extensions > Employee_DE > Records**.
+5. For another test, use a different `EmpId` or delete the test row first.
+
+## Troubleshooting
+
+- **DE not found:** Confirm the External Key in `DataExtension.Init()` and the Business Unit context.
+- **Insert fails:** Verify that every property name exactly matches the corresponding field, values fit the configured field types and lengths, required values are present, and `EmpId` is unique.
+- **Page does not show confirmation:** The insert may have thrown an exception before `Platform.Response.Write()`. Check the DE configuration and use an approved, access-controlled diagnostic approach in your environment; do not expose raw exception details on a public page.
+
+This sample is a learning example with hard-coded values. Do not expose employee data or an unrestricted insert operation through a publicly accessible CloudPage. If you adapt it to accept form or URL input, validate it server-side and implement appropriate authorization and abuse prevention. Follow your organization's privacy, access, and retention requirements.
