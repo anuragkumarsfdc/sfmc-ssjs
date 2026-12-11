@@ -14,3 +14,4 @@ All Employee DE examples use the same schema: `EmpId`, `EmpName`, `EmailAddress`
 - [Upsert an employee using EmpId as the primary key](employee-de-upsert/README.md)
 - [Call an external employee API and store its response in a Data Extension](employee-api-to-de/README.md)
 - [Delete inactive employees from a Data Extension](employee-de-delete-inactive/README.md)
+- [Beyond 2,000: paginate Employee DE results with SSJS](employee-de-paginated-retrieval/README.md)
