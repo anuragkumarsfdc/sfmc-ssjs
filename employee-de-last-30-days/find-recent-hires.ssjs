@@ -17,7 +17,7 @@ try {
         }
 
         var text = String(value);
-        var isoDate = text.match(/^(\\d{4}-\\d{2}-\\d{2})/);
+        var isoDate = text.match(/^(\d{4}-\d{2}-\d{2})/);
 
         if (isoDate) {
             return isoDate[1];
