@@ -8,3 +8,4 @@ Salesforce Marketing Cloud SSJS examples.
 - [Retrieve, update, and delete Employee Data Extension records](employee-de-crud/README.md)
 - [Find employees hired in the last 30 days](employee-de-last-30-days/README.md)
 - [Retrieve an employee and send a personalized email](employee-retrieve-personalized-email/README.md)
+- [Responsive CloudPage to search employees by EmpId](employee-cloudpage-search/README.md)
